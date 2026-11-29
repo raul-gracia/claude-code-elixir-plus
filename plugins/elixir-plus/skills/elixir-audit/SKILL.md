@@ -1,10 +1,14 @@
 ---
 name: elixir-audit
-description: Perform comprehensive code audits of Elixir, Phoenix, LiveView and Ash applications. Use this skill when the user requests a code audit, architecture review, quality assessment, onboarding review, or "what are the pitfalls" analysis of an Elixir codebase. Examines architecture and context boundaries, testing posture, security, OTP and process design, Ecto data access and migrations, the Phoenix web layer, LiveView, Ash resources and policies, and the official Elixir anti-patterns, checking claims against primary sources and the installed versions' docs. Reads source only and never runs Mix, the test suite, or any database. Outputs a markdown report grouped by category with severity levels (Critical, High, Medium, Low).
+description: "Source-only audit of an Elixir/Phoenix/LiveView/Ash application or explicitly selected subsystem; produces a severity-graded Markdown report. Never runs Mix, tests or databases. Not for diff, commit, branch or PR reviews; use rg-code-review for PRs and elixir-runtime when installed-version documentation is needed."
 disable-model-invocation: true
 ---
 
 # Elixir Audit Skill
+
+## Scope
+
+Perform comprehensive code audits of Elixir, Phoenix, LiveView and Ash applications. Use this skill when the user requests a code audit, architecture review, quality assessment, onboarding review, or "what are the pitfalls" analysis of an Elixir codebase. Examines architecture and context boundaries, testing posture, security, OTP and process design, Ecto data access and migrations, the Phoenix web layer, LiveView, Ash resources and policies, and the official Elixir anti-patterns, checking claims against primary sources and the installed versions' docs. Reads source only and never runs Mix, the test suite, or any database. Outputs a markdown report grouped by category with severity levels (Critical, High, Medium, Low).
 
 A repeatable audit procedure for an Elixir/Phoenix application: what to examine, in what order, how to rate it, and how to report it. This skill deliberately carries no fact tables. Facts about APIs, defaults and version behaviour come from primary sources (below), checked against the versions the project actually locks.
 

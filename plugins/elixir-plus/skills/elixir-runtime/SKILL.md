@@ -49,6 +49,8 @@ After a test command fails, inspect the failure before invoking the identical co
 
 `rg` already skips gitignored `deps/` and `_build/`; pass no exclusions. `:!path/**` is git pathspec syntax and makes rg error on a missing path. To search inside a dependency, first check that `deps/<name>` exists (fresh worktrees may not have run `mix deps.get`), and if it doesn't, report it rather than guessing paths. Before a DB-backed `mix test` in a headless/sandboxed run, if any command reports `:eperm`, `not owner`, or a Postgrex connection failure to localhost, stop DB-backed test attempts for that run, report them as unverified, and continue only with checks that do not need the database (e.g. `mix compile --warnings-as-errors`, `mix format --check-formatted`).
 
+For Elixir/OTP standard-library source, never guess `/usr/local` or `/usr/lib` paths or hide misses with `2>/dev/null`. Resolve the active install once from the project directory with `mise where elixir` (or `mise exec -- elixir -e "IO.puts :code.lib_dir(:elixir)"`; Erlang: `mise where erlang`), check that the file you need (e.g. `lib/task.ex`) exists, and reuse that path. Source layout varies by distribution: if it is absent, use docs or upstream source for the selected version. When a review needs other local repositories (ops, companion tools), run one `ls ~/Code` to see which checkouts exist and one `rg --files <repo> | rg <term>` per repo to locate files; never pass guessed repo names, globs or subdirectories to rg, and reuse the paths you found for the rest of the run.
+
 ## Version facts
 
 Sunset annotations mark facts to delete once frontier models train past the release.
